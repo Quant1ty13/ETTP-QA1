@@ -30,7 +30,7 @@ public class Tutorials : MonoBehaviour
         if (collision.gameObject.CompareTag("Player") && TipShown == false)
         {
             Time.timeScale = 0;
-            playerHandler.rb2d.velocity = Vector2.zero;
+            playerHandler.rb2d.linearVelocity = Vector2.zero;
             playerHandler.enabled = false;
             playerInput.enabled = false;
             TipShown = true;

@@ -40,7 +40,7 @@ public class BreakableObject : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Player" && (playerHandler.IsDashing == true && playerHandler.rb2d.velocity.y >= -1f))
+        if (collision.gameObject.tag == "Player" && (playerHandler.IsDashing == true && playerHandler.rb2d.linearVelocity.y >= -1f))
         {
             Break();
         }

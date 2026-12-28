@@ -24,7 +24,7 @@ public class RootDash : BaseState
         Context.rb2d.gravityScale = 0f;
         if (enableDashCorrection == false)
         {
-            Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, 0);
+            Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, 0);
         }
         CheckSwitchStates();
     }
@@ -43,7 +43,7 @@ public class RootDash : BaseState
 
             if ((hitBottomLeftWall.collider != null && hitMiddleLeftWall.collider == null))
             {
-                Context.rb2d.velocity = new Vector2(-Context.DashSpeed, 0);
+                Context.rb2d.linearVelocity = new Vector2(-Context.DashSpeed, 0);
                 enableDashCorrection = true;
                 Context.transform.position = new Vector2(Context.transform.position.x, Context.transform.position.y + 0.1f);
             }
@@ -65,7 +65,7 @@ public class RootDash : BaseState
 
             if ((hitBottomRightWall.collider != null && hitMiddleRightWall.collider == null))
             {
-                Context.rb2d.velocity = new Vector2(Context.DashSpeed, 0);
+                Context.rb2d.linearVelocity = new Vector2(Context.DashSpeed, 0);
                 enableDashCorrection = true;
                 Context.transform.position = new Vector2(Context.transform.position.x, Context.transform.position.y + 0.1f);
             }
@@ -122,7 +122,7 @@ public class RootDash : BaseState
 
     public void DashCorrection(float DashPower)
     {
-        Context.rb2d.velocity = new Vector2(DashPower, 0);
+        Context.rb2d.linearVelocity = new Vector2(DashPower, 0);
         dashCorrectionCounter -= Time.fixedDeltaTime;
 
         if (dashCorrectionCounter <= 0)

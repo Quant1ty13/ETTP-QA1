@@ -29,7 +29,7 @@ public class Moving : BaseState
             CheckForParticle();
         }
 
-        if (Context.onGround() == false && Context.rb2d.velocity.y < 0 && Context.EnableWallClimbing == false)
+        if (Context.onGround() == false && Context.rb2d.linearVelocity.y < 0 && Context.EnableWallClimbing == false)
         {
             //EdgeCorrection();
         }
@@ -43,7 +43,7 @@ public class Moving : BaseState
         if (Context.justSlideJump == false || Context.enableWallSlideJump == true)
         {
             Accelerate();
-            Context.rb2d.velocity = new Vector2(Context.Movement.x * Context.CurrentSpeed, Context.rb2d.velocity.y);
+            Context.rb2d.linearVelocity = new Vector2(Context.Movement.x * Context.CurrentSpeed, Context.rb2d.linearVelocity.y);
         }
 
         if (Context.onGround() == true && Context.JumpActivate == false)

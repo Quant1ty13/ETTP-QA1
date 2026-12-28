@@ -61,13 +61,13 @@ public class Dashing : BaseState
 
         if (Context.sr.flipX == false)
         {
-            Context.rb2d.velocity = new Vector2(Context.DashSpeed, 0);
+            Context.rb2d.linearVelocity = new Vector2(Context.DashSpeed, 0);
             Context.dashParticle.transform.localScale = new Vector3(-1.75f, -1.75f, -1.75f);
             Context.dashParticle.Play();
         }
         else
         {
-            Context.rb2d.velocity = new Vector2(-Context.DashSpeed, 0);
+            Context.rb2d.linearVelocity = new Vector2(-Context.DashSpeed, 0);
             Context.dashParticle.transform.localScale = new Vector3(1.75f, 1.75f, 1.75f);
             Context.dashParticle.Play();
         };

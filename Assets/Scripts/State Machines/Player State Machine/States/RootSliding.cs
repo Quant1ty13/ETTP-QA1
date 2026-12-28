@@ -21,7 +21,7 @@ public class RootSliding : BaseState
     private bool EndSliding;
     public override void EnterState()
     {
-        Context.rb2d.velocity = new Vector2(0, 0);
+        Context.rb2d.linearVelocity = new Vector2(0, 0);
         CheckForSide();
         Context.player_animation.SetBool("isClimbing", true);
     }
@@ -85,7 +85,7 @@ public class RootSliding : BaseState
 
     public override void FixedUpdateState()
     {
-        Context.rb2d.velocity = new Vector2(0, -4f);
+        Context.rb2d.linearVelocity = new Vector2(0, -4f);
     }
 
     public override void ExitState()

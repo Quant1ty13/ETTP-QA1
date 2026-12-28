@@ -18,14 +18,14 @@ public class Idle : BaseState
 
         Context.CurrentSpeed -= Context.DecelerationRate * Time.fixedDeltaTime;
         Context.CurrentSpeed = Mathf.Clamp(Context.CurrentSpeed, 0, Context.MaxPlayerSpeed);
-        Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, Context.rb2d.velocity.y);
+        Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, Context.rb2d.linearVelocity.y);
     }
 
     public override void FixedUpdateState()
     {
         Deceleration();
 
-        if (Context.CurrentSpeed <= 0) { Context.rb2d.velocity = new Vector2(0, Context.rb2d.velocity.y); }
+        if (Context.CurrentSpeed <= 0) { Context.rb2d.linearVelocity = new Vector2(0, Context.rb2d.linearVelocity.y); }
     }
 
     public override void ExitState()
@@ -72,6 +72,6 @@ public class Idle : BaseState
     {
         Context.CurrentSpeed -= Context.DecelerationRate * Time.fixedDeltaTime;
         Context.CurrentSpeed = Mathf.Clamp(Context.CurrentSpeed, 0, Context.MaxPlayerSpeed);
-        Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, Context.rb2d.velocity.y);
+        Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, Context.rb2d.linearVelocity.y);
     }
 }

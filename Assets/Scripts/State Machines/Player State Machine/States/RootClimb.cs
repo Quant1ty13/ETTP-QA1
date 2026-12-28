@@ -45,7 +45,7 @@ public class RootClimb : BaseState
         }
         else if (!Input.GetKeyDown(KeyCode.K))
         {
-            Context.rb2d.velocity = new Vector2(0, Context.Movement.y * Context.ClimbingSpeed);
+            Context.rb2d.linearVelocity = new Vector2(0, Context.Movement.y * Context.ClimbingSpeed);
         };
 
         if (Context.DashActivate == true)

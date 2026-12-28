@@ -245,7 +245,7 @@ public class PlayerHandler : MonoBehaviour
             // Make player turn to Zero Opacity
             if (disappearPlayer == false)
             {
-                rb2d.velocity = new Vector2(0, 0);
+                rb2d.linearVelocity = new Vector2(0, 0);
                 alphaCounter_PLAYER -= 0.08f;
                 sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, alphaCounter_PLAYER);
 
@@ -335,7 +335,7 @@ public class PlayerHandler : MonoBehaviour
         if (timeCounter >= TEMPORARY_MOVE_STOP_TIME)
         {
             timeCounter = 0;
-            rb2d.velocity = new Vector2(0, rb2d.velocity.y);
+            rb2d.linearVelocity = new Vector2(0, rb2d.linearVelocity.y);
             JustSlideJump = false;
         }
 
@@ -382,8 +382,8 @@ public class PlayerHandler : MonoBehaviour
 
         if (JustSlideJump == true && enableSlideHorizontalTimer == true)
         {
-            float originalHorizontalMovement = rb2d.velocity.x;
-            horizontalMovement = rb2d.velocity.x;
+            float originalHorizontalMovement = rb2d.linearVelocity.x;
+            horizontalMovement = rb2d.linearVelocity.x;
             if (horizontalMovement <= -0.1f)
             {
                 horizontalMovement -= (-SlideJumpPower / SLIDE_HORIZONTAL_TIME) * Time.deltaTime;
@@ -392,7 +392,7 @@ public class PlayerHandler : MonoBehaviour
             {
                 horizontalMovement -= (SlideJumpPower / SLIDE_HORIZONTAL_TIME) * Time.deltaTime;
             }
-            Debug.Log(rb2d.velocity.x);
+            Debug.Log(rb2d.linearVelocity.x);
 
             if (horizontalMovement > -0.1f && horizontalMovement < 0.1f)
             {
@@ -405,14 +405,14 @@ public class PlayerHandler : MonoBehaviour
                 horizontalMovement = originalHorizontalMovement;
                 return;
             }
-            rb2d.velocity = new Vector2(horizontalMovement, rb2d.velocity.y);
+            rb2d.linearVelocity = new Vector2(horizontalMovement, rb2d.linearVelocity.y);
         }
 
         if (onSpring() == true)
         {
             Debug.Log("spring activated");
             soundfxManager.PlaySFX(spring_sfx, true);
-            rb2d.velocity = new Vector2(rb2d.velocity.x, 0);
+            rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, 0);
             rb2d.AddForce(Vector2.up * SpringPower, ForceMode2D.Impulse);
         }
         else { };
@@ -436,16 +436,16 @@ public class PlayerHandler : MonoBehaviour
     {
         jumpActivate = false;
 
-        if (rb2d.velocity.y > 0f && justSlideJump == true)
+        if (rb2d.linearVelocity.y > 0f && justSlideJump == true)
         {
             timeHoldingJump = 0;
-            rb2d.velocity = new Vector2(rb2d.velocity.x, rb2d .velocity.y * 0.5f);
+            rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, rb2d .linearVelocity.y * 0.5f);
         }
 
-        if (rb2d.velocity.y > 0f && justSlideJump == false)
+        if (rb2d.linearVelocity.y > 0f && justSlideJump == false)
         {
             timeHoldingJump = 0;
-            rb2d.velocity = new Vector2(0, rb2d.velocity.y * 0.5f);
+            rb2d.linearVelocity = new Vector2(0, rb2d.linearVelocity.y * 0.5f);
         }
     }
 
@@ -571,7 +571,7 @@ public class PlayerHandler : MonoBehaviour
         playerInput.UsePlayerInputs = true;
         activateDeathAnim = true;
         rb2d.gravityScale = 0f;
-        rb2d.velocity = new Vector2(0, 0);
+        rb2d.linearVelocity = new Vector2(0, 0);
     }
 
     private bool CheckForPlayerInput()
@@ -588,7 +588,7 @@ public class PlayerHandler : MonoBehaviour
 
     private void WallChecker()
     {
-        if (rb2d.velocity.y >= -0.25f || enableWallClimbing == true)
+        if (rb2d.linearVelocity.y >= -0.25f || enableWallClimbing == true)
         {
             return;
         }

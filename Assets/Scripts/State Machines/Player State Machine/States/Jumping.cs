@@ -63,7 +63,7 @@ public class Jumping : BaseState
 
     public override void CheckSwitchStates()
     {
-        if (Context.rb2d.velocity.y < 0)
+        if (Context.rb2d.linearVelocity.y < 0)
         {
             Context.player_animation.SetBool("isJumping", false);
             SwitchState(StateHandler.Falling());
@@ -133,12 +133,12 @@ public class Jumping : BaseState
         if (Context.enableClimbJump == true && Context.Movement.y > 0)
         {
             // Enable Boost if you're wall climbing
-            Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, Context.rb2d.velocity.y);
+            Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, Context.rb2d.linearVelocity.y);
         }
         else
         {
             // Ensures that the players' jumps are always consistent.
-            Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, 0);
+            Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, 0);
         }
         Context.EnableClimbJump = false;
         if (Context.enableWallSlideJump == true)

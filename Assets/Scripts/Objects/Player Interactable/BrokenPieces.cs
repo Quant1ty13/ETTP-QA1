@@ -54,6 +54,6 @@ public class BrokenPieces : MonoBehaviour
         float x = Random.Range(10, 20);
         if (Randomize() == 1) { x *= -1f; }
         float y = Random.Range(15, 30);
-        rb2d.velocity = new Vector2(x, y);
+        rb2d.linearVelocity = new Vector2(x, y);
     }
 }

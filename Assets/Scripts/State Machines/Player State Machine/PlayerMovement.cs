@@ -81,8 +81,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        player_animation.SetFloat("rigidbodyX_Velocity", Math.Abs(rb2d.velocity.x));
-        player_animation.SetFloat("rigidbodyY_Velocity", rb2d.velocity.y);
+        player_animation.SetFloat("rigidbodyX_Velocity", Math.Abs(rb2d.linearVelocity.x));
+        player_animation.SetFloat("rigidbodyY_Velocity", rb2d.linearVelocity.y);
 
         // Check if player has collided with Ground Layer
         if (Grounded() == true)
@@ -108,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
         {
             TimeSinceJump += Time.fixedDeltaTime;
         }
-        else if(Grounded() == false && rb2d.velocity.y < 0) 
+        else if(Grounded() == false && rb2d.linearVelocity.y < 0) 
         { 
             ApexHangCounter -= Time.fixedDeltaTime;
             if (ApexHangCounter < 0) { rb2d.gravityScale = 5.5f; }
@@ -125,14 +125,14 @@ public class PlayerMovement : MonoBehaviour
         {
             CurrentSpeed += AccelerationRate * Time.fixedDeltaTime;
             CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0, MaxPlayerSpeed);
-            rb2d.velocity = new Vector2(movement.x * CurrentSpeed, rb2d.velocity.y);
+            rb2d.linearVelocity = new Vector2(movement.x * CurrentSpeed, rb2d.linearVelocity.y);
         }
         else if (movement.x == 0)
         {
             CurrentSpeed -= DecelerationRate * Time.fixedDeltaTime;
             CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0, MaxPlayerSpeed);
-            rb2d.velocity = new Vector2(rb2d.velocity.x, rb2d.velocity.y);
-            if (CurrentSpeed <= 0) { rb2d.velocity = new Vector2(0, rb2d.velocity.y); };
+            rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, rb2d.linearVelocity.y);
+            if (CurrentSpeed <= 0) { rb2d.linearVelocity = new Vector2(0, rb2d.linearVelocity.y); };
         }
 
 
@@ -178,10 +178,10 @@ public class PlayerMovement : MonoBehaviour
     private void jumpCancel()
     {
         // revise this if else statement to accomodate for jump buffering.
-        if (rb2d.velocity.y > 0f)
+        if (rb2d.linearVelocity.y > 0f)
         {
             TimeHoldingJump = 0;
-            rb2d.velocity = new Vector2(0, rb2d.velocity.y * 0.5f);
+            rb2d.linearVelocity = new Vector2(0, rb2d.linearVelocity.y * 0.5f);
         }
     }
 

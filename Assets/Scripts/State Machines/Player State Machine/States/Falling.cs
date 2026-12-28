@@ -10,7 +10,7 @@ public class Falling : BaseState
         // Do the first half of Apex Hang logic
         Context.player_animation.SetBool("isFalling", true);
         Debug.Log("falling state now activated");
-        if (Context.IsJumping == true && Context.rb2d.velocity.y <= 0)
+        if (Context.IsJumping == true && Context.rb2d.linearVelocity.y <= 0)
         {
             Context.rb2d.gravityScale = 1.85f;
         }
@@ -27,9 +27,9 @@ public class Falling : BaseState
         }
         else { }
 
-        if (Context.rb2d.velocity.y < Context.MaxFallSpeed)
+        if (Context.rb2d.linearVelocity.y < Context.MaxFallSpeed)
         {
-            Context.rb2d.velocity = new Vector2(Context.rb2d.velocity.x, Context.MaxFallSpeed);
+            Context.rb2d.linearVelocity = new Vector2(Context.rb2d.linearVelocity.x, Context.MaxFallSpeed);
         }
 
         if (Context.externalEnableDashCooldown)

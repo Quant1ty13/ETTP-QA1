@@ -14,15 +14,15 @@ public class Climbing : BaseState
     {
         CheckSwitchStates();
 
-        Context.rb2d.velocity = new Vector2(0, Context.Movement.y * Context.ClimbingSpeed);
+        Context.rb2d.linearVelocity = new Vector2(0, Context.Movement.y * Context.ClimbingSpeed);
 
         if (Input.GetKeyDown(KeyCode.K))
         {
             Debug.Log("force applied to rigidbody!");
             //Context.rb2d.AddForce(Vector2.up * 400, ForceMode2D.Impulse);
-            Context.rb2d.velocity = new Vector2(0, 64);
-            Debug.Log("context.rb2d.y = " + Context.rb2d.velocity.y);
-            Debug.Log("context.rb2d.x = " + Context.rb2d.velocity.x);
+            Context.rb2d.linearVelocity = new Vector2(0, 64);
+            Debug.Log("context.rb2d.y = " + Context.rb2d.linearVelocity.y);
+            Debug.Log("context.rb2d.x = " + Context.rb2d.linearVelocity.x);
         }
     }
 

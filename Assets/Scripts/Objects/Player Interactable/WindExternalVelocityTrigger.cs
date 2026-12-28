@@ -32,9 +32,9 @@ public class WindExternalVelocityTrigger : MonoBehaviour
     {
         if (collision.gameObject == _player)
         {
-            if (!_easeInCoroutineRunning && Mathf.Abs(_playerRb2d.velocity.x) > Mathf.Abs(_windVelocityController.VelocityThreshold))
+            if (!_easeInCoroutineRunning && Mathf.Abs(_playerRb2d.linearVelocity.x) > Mathf.Abs(_windVelocityController.VelocityThreshold))
             {
-                StartCoroutine(EaseIn(_playerRb2d.velocity.x * _windVelocityController.ExternalInfluenceStrength));
+                StartCoroutine(EaseIn(_playerRb2d.linearVelocity.x * _windVelocityController.ExternalInfluenceStrength));
             }
         }
     }
@@ -53,22 +53,22 @@ public class WindExternalVelocityTrigger : MonoBehaviour
         if (collision.gameObject == _player)
         {
             if (Mathf.Abs(_velocityLastFrame) > Mathf.Abs(_windVelocityController.VelocityThreshold) &&
-                Mathf.Abs(_playerRb2d.velocity.x) < Mathf.Abs(_windVelocityController.VelocityThreshold))
+                Mathf.Abs(_playerRb2d.linearVelocity.x) < Mathf.Abs(_windVelocityController.VelocityThreshold))
             {
                 StartCoroutine(EaseOut());
             }
             else if (Mathf.Abs(_velocityLastFrame) < Mathf.Abs(_windVelocityController.VelocityThreshold) &&
-                Mathf.Abs(_playerRb2d.velocity.x) > Mathf.Abs(_windVelocityController.VelocityThreshold))
+                Mathf.Abs(_playerRb2d.linearVelocity.x) > Mathf.Abs(_windVelocityController.VelocityThreshold))
             {
-                StartCoroutine(EaseIn(_playerRb2d.velocity.x * _windVelocityController.ExternalInfluenceStrength));
+                StartCoroutine(EaseIn(_playerRb2d.linearVelocity.x * _windVelocityController.ExternalInfluenceStrength));
             }
             else if(!_easeInCoroutineRunning && !_easeOutCoroutineRunning)
             {
-                _windVelocityController.InfluenceGrass(_material, _playerRb2d.velocity.x * _windVelocityController.ExternalInfluenceStrength);
+                _windVelocityController.InfluenceGrass(_material, _playerRb2d.linearVelocity.x * _windVelocityController.ExternalInfluenceStrength);
             }
 
 
-            _velocityLastFrame = _playerRb2d.velocity.x;
+            _velocityLastFrame = _playerRb2d.linearVelocity.x;
         }
     }
 
